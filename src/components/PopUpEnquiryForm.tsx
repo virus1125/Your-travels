@@ -287,7 +287,8 @@ export function EnquiryFormFields({
   )
 }
 
-const POPUP_DELAY_MS = 10_000
+const INITIAL_POPUP_DELAY_MS = 60_000
+const REPEAT_POPUP_DELAY_MS = 20_000
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -306,32 +307,51 @@ export default function PopUpEnquiryForm({
   const dialogRef = useRef<HTMLDivElement>(null)
   const elapsed = useRef(false)
   const contactInView = useRef(false)
-  const opened = useRef(false)
-
-  const close = useCallback(() => {
-    setVisible(false)
-    setTimeout(() => setOpen(false), 200)
-  }, [])
+  const openRef = useRef(false)
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const maybeOpen = useCallback(() => {
-    if (opened.current) return
+    if (openRef.current) return
     if (!elapsed.current || contactInView.current || enquirySent) return
 
-    opened.current = true
+    openRef.current = true
     setOpen(true)
   }, [])
 
+  const scheduleOpen = useCallback(
+    (delayMs: number) => {
+      if (timerRef.current) clearTimeout(timerRef.current)
+      elapsed.current = false
+      timerRef.current = setTimeout(() => {
+        elapsed.current = true
+        maybeOpen()
+      }, delayMs)
+    },
+    [maybeOpen]
+  )
+
+  const close = useCallback(() => {
+    setVisible(false)
+    setTimeout(() => {
+      openRef.current = false
+      setOpen(false)
+      if (!enquirySent) {
+        scheduleOpen(REPEAT_POPUP_DELAY_MS)
+      }
+    }, 200)
+  }, [scheduleOpen])
+
   useEffect(() => {
-    const timer = setTimeout(() => {
-      elapsed.current = true
-      maybeOpen()
-    }, POPUP_DELAY_MS)
-    return () => clearTimeout(timer)
-  }, [maybeOpen])
+    scheduleOpen(INITIAL_POPUP_DELAY_MS)
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current)
+    }
+  }, [scheduleOpen])
 
   useEffect(() => {
     openHandler = (next) => {
-      opened.current = true
+      if (timerRef.current) clearTimeout(timerRef.current)
+      openRef.current = true
       setContext(next)
       setOpen(true)
     }
