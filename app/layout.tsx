@@ -26,7 +26,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
     >
       <body className="min-h-full flex flex-col bg-[#0b1110] text-[#fdf1e1]">
         {children}
-        {/* Timed enquiry pop-up — appears 10s after arrival, once per page load */}
+        {/* Timed enquiry pop-up — appears 60s after arrival, repeats 20s after closing */}
         <PopUpEnquiryForm destinations={destinationNames} />
       </body>
     </html>
