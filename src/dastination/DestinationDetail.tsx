@@ -10,16 +10,9 @@ import DestinationPackages from './dastinationDetail/DestinationPackages'
 import PlanYourVisit from './dastinationDetail/PlanYourVisit'
 import BackLink from './dastinationDetail/BackLink'
 
-/**
- * Destination guide page. Each section lives in ./dastinationDetail — edit a
- * section there, or reorder the page by moving a line below.
- *
- * This is a Server Component: only ThingsToDo (tabs) and Gallery (lightbox)
- * ship JavaScript to the browser.
- */
 export default function DestinationDetail({ dest }: { dest: Destination }) {
   return (
-    <main className="pt-16">
+    <main className="pt-16 bg-[#0b1110]">
       <Hero dest={dest} />
       <Overview dest={dest} />
       <PopularPlaces dest={dest} />

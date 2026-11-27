@@ -5,15 +5,10 @@ import type { EnquiryInput } from '@/src/lib/validation/enquiry'
 import { enquiryHtml, enquirySubject, enquiryText } from './enquiryTemplate'
 
 /**
- * Sends the admin the alert for a new enquiry.
- *
- * Throws on failure — deliberately. The caller in src/server/actions/leads.ts
- * catches it and records the reason on the lead row, because the lead has
- * already been saved by then and losing the email is recoverable in a way that
- * losing the enquiry is not.
+ * Sends the team an alert for a new enquiry.
  */
 
-/** Comma-separated in the env so a second admin needs no code change. */
+/** Comma-separated in the env so a second recipient needs no code change. */
 function recipients(): string[] {
   const raw = process.env.ADMIN_NOTIFY_EMAILS ?? ''
   const list = raw
@@ -32,15 +27,14 @@ export async function sendEnquiryNotification(enquiry: EnquiryInput): Promise<vo
   if (!apiKey) throw new Error('RESEND_API_KEY is not set.')
 
   const from = process.env.ENQUIRY_FROM_EMAIL ?? 'Your Travels <onboarding@resend.dev>'
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
-  const adminUrl = `${site.replace(/\/$/, '')}/admin/leads`
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '')
 
   const { error } = await new Resend(apiKey).emails.send({
     from,
     to: recipients(),
     subject: enquirySubject(enquiry),
-    text: enquiryText(enquiry, adminUrl),
-    html: enquiryHtml(enquiry, adminUrl),
+    text: enquiryText(enquiry, siteUrl),
+    html: enquiryHtml(enquiry, siteUrl),
     // So hitting reply in the inbox answers the traveller, not us.
     replyTo: enquiry.email,
   })

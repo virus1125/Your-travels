@@ -107,31 +107,33 @@ export default function DestinationExplorer({
   }
 
   return (
-    <section id="explore" className="py-20 bg-white">
+    <section id="explore" className="py-14 sm:py-24 bg-[#0b1110]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section heading */}
-        <div className="text-center mb-12">
-          <p className="text-xs uppercase tracking-widest text-gray-400 mb-2">Browse & Filter</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Explore All Destinations</h2>
-          <div className="mt-4 w-12 h-0.5 bg-gray-900 mx-auto" />
+        <div className="text-center mb-10 sm:mb-12">
+          <p className="text-xs uppercase tracking-[0.2em] text-[#79b7dd] mb-3">Browse &amp; Filter</p>
+          <h2 className="font-display text-3xl sm:text-5xl font-medium text-[#fdf1e1] tracking-tight">
+            Explore All Destinations
+          </h2>
+          <div className="mt-4 sm:mt-5 w-12 h-px bg-[#fdf1e1]/30 mx-auto" />
         </div>
 
         {/* ── Search + sort bar ── */}
         <div className="flex flex-col sm:flex-row gap-3 mb-6">
           <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#fdf1e1]/45" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search destinations, regions or experiences…"
-              className="w-full border border-gray-200 rounded-full pl-11 pr-10 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+              className="w-full bg-[#111917] border border-[#fdf1e1]/15 rounded-full pl-11 pr-10 py-3 text-base sm:text-sm text-[#fdf1e1] placeholder:text-[#fdf1e1]/40 focus:outline-none focus:border-[#fdf1e1]/60 transition-colors"
             />
             {query && (
               <button
                 onClick={() => setQuery('')}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-900"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#fdf1e1]/50 hover:text-[#fdf1e1]"
                 aria-label="Clear search"
               >
                 <X className="w-4 h-4" />
@@ -141,12 +143,12 @@ export default function DestinationExplorer({
 
           <button
             onClick={() => setFiltersOpen(!filtersOpen)}
-            className="sm:hidden inline-flex items-center justify-center gap-2 border border-gray-200 rounded-full px-5 py-3 text-sm font-medium text-gray-700 hover:border-gray-900 transition-colors"
+            className="sm:hidden inline-flex items-center justify-center gap-2 bg-[#111917] border border-[#fdf1e1]/15 rounded-full px-5 py-3 text-sm font-medium text-[#fdf1e1] hover:border-[#fdf1e1]/50 transition-colors"
           >
             <SlidersHorizontal className="w-4 h-4" />
             Filters
             {activeCount > 0 && (
-              <span className="bg-gray-900 text-white text-[11px] w-5 h-5 rounded-full flex items-center justify-center">
+              <span className="bg-[#fdf1e1] text-[#111411] text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
                 {activeCount}
               </span>
             )}
@@ -155,30 +157,32 @@ export default function DestinationExplorer({
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as DestinationSortId)}
-            className="border border-gray-200 rounded-full px-5 py-3 text-sm text-gray-700 focus:outline-none focus:border-gray-900 transition-colors bg-white"
+            className="border border-[#fdf1e1]/15 rounded-full px-5 py-3 text-sm text-[#fdf1e1] focus:outline-none focus:border-[#fdf1e1]/60 transition-colors bg-[#111917]"
             aria-label="Sort destinations"
           >
             {destinationSortOptions.map((opt) => (
-              <option key={opt.id} value={opt.id}>{opt.label}</option>
+              <option key={opt.id} value={opt.id}>
+                {opt.label}
+              </option>
             ))}
           </select>
         </div>
 
         {/* ── Region chips ── */}
         <div className={`${filtersOpen ? 'block' : 'hidden'} sm:block`}>
-          <div className="flex flex-wrap gap-2 mb-4">
+          <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 mb-4">
             {regions.map((r) => (
               <button
                 key={r}
                 onClick={() => setRegion(r)}
-                className={`text-sm px-4 py-2 rounded-full border transition-colors ${
+                className={`shrink-0 text-sm px-4 py-2 rounded-full border transition-colors cursor-pointer ${
                   region === r
-                    ? 'bg-gray-900 text-white border-gray-900'
-                    : 'bg-white text-gray-700 border-gray-200 hover:border-gray-900'
+                    ? 'bg-[#fdf1e1] text-[#111411] border-[#fdf1e1]'
+                    : 'bg-[#111917] text-[#fdf1e1]/85 border-[#fdf1e1]/15 hover:border-[#fdf1e1]/50'
                 }`}
               >
                 {r === 'All' ? 'All Regions' : r}
-                <span className={region === r ? 'text-gray-400 ml-1.5' : 'text-gray-400 ml-1.5'}>
+                <span className={region === r ? 'text-[#111411]/60 ml-1.5' : 'text-[#fdf1e1]/45 ml-1.5'}>
                   {r === 'All' ? destinations.length : destinations.filter((d) => d.region === r).length}
                 </span>
               </button>
@@ -188,13 +192,13 @@ export default function DestinationExplorer({
           {/* ── Experience + difficulty selects ── */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
             <label className="block">
-              <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">
+              <span className="block text-xs uppercase tracking-widest text-[#fdf1e1]/50 mb-2">
                 Experience
               </span>
               <select
                 value={experience}
                 onChange={(e) => setExperience(e.target.value as Experience | 'All')}
-                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 focus:outline-none focus:border-gray-900 transition-colors bg-white"
+                className="w-full border border-[#fdf1e1]/15 rounded-2xl px-4 py-2.5 text-sm text-[#fdf1e1] focus:outline-none focus:border-[#fdf1e1]/60 transition-colors bg-[#111917]"
               >
                 {experiences.map((exp) => (
                   <option key={exp} value={exp}>
@@ -205,16 +209,18 @@ export default function DestinationExplorer({
             </label>
 
             <label className="block">
-              <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">
+              <span className="block text-xs uppercase tracking-widest text-[#fdf1e1]/50 mb-2">
                 Difficulty
               </span>
               <select
                 value={difficulty}
                 onChange={(e) => setDifficulty(e.target.value)}
-                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 focus:outline-none focus:border-gray-900 transition-colors bg-white"
+                className="w-full border border-[#fdf1e1]/15 rounded-2xl px-4 py-2.5 text-sm text-[#fdf1e1] focus:outline-none focus:border-[#fdf1e1]/60 transition-colors bg-[#111917]"
               >
                 {difficulties.map((d) => (
-                  <option key={d} value={d}>{d === 'All' ? 'Any Difficulty' : d}</option>
+                  <option key={d} value={d}>
+                    {d === 'All' ? 'Any Difficulty' : d}
+                  </option>
                 ))}
               </select>
             </label>
@@ -222,10 +228,10 @@ export default function DestinationExplorer({
         </div>
 
         {/* ── Result count + reset ── */}
-        <div className="flex items-center justify-between border-t border-gray-100 pt-5 mb-8">
-          <p className="text-sm text-gray-500">
+        <div className="flex items-center justify-between border-t border-[#fdf1e1]/10 pt-5 mb-8">
+          <p className="text-sm text-[#fdf1e1]/65">
             Showing{' '}
-            <span className="font-semibold text-gray-900">
+            <span className="font-semibold text-[#fdf1e1]">
               {filtered.length === 0 ? 0 : (page - 1) * PER_PAGE + 1}–{(page - 1) * PER_PAGE + visible.length}
             </span>{' '}
             of {filtered.length} destinations
@@ -233,7 +239,7 @@ export default function DestinationExplorer({
           {activeCount > 0 && (
             <button
               onClick={reset}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#fdf1e1]/75 hover:text-[#fdf1e1] transition-colors cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
               Clear filters
@@ -253,16 +259,18 @@ export default function DestinationExplorer({
             <Pagination page={page} totalPages={totalPages} onChange={setPage} className="mt-10" />
           </>
         ) : (
-          <div className="text-center py-20 border border-dashed border-gray-200 rounded-2xl">
+          <div className="text-center py-20 border border-dashed border-[#fdf1e1]/20 rounded-3xl">
             <p className="text-4xl mb-4">🧭</p>
-            <h3 className="text-lg font-bold text-gray-900 mb-2">No destinations match that</h3>
-            <p className="text-sm text-gray-500 max-w-sm mx-auto mb-6">
+            <h3 className="font-display text-2xl font-medium text-[#fdf1e1] mb-2">
+              No destinations match that
+            </h3>
+            <p className="text-sm text-[#fdf1e1]/65 max-w-sm mx-auto mb-6">
               Try widening the region or clearing a filter — or tell us where you want to go and we
               will build the trip from scratch.
             </p>
             <button
               onClick={reset}
-              className="bg-gray-900 text-white text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-gray-700 transition-colors"
+              className="bg-[#fdf1e1] text-[#111411] text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-white transition-colors cursor-pointer"
             >
               Reset filters
             </button>

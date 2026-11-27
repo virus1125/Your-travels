@@ -29,23 +29,22 @@ const team = [
 
 export default function OurTeam() {
   return (
-    <section className="py-16 sm:py-24 bg-gray-50">
+    <section className="py-20 sm:py-24 bg-[#111917] border-y border-[#fdf1e1]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs uppercase tracking-widest text-gray-400 mb-3">The Team</p>
-          <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 leading-tight tracking-tight">
+          <p className="text-xs uppercase tracking-[0.2em] text-[#79b7dd] mb-3">The Team</p>
+          <h2 className="font-display text-3xl sm:text-5xl font-medium text-[#fdf1e1] leading-[1.02] tracking-tight">
             Four people, and the drivers and guides who have been with us for years.
           </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {team.map((person) => (
             <article
               key={person.name}
-              className="bg-white border border-gray-100 rounded-2xl overflow-hidden"
+              className="bg-[#fdf1e1] text-[#111411] border border-[#fdf1e1]/45 rounded-3xl overflow-hidden shadow-[0_18px_52px_rgba(2,47,64,0.16)]"
             >
-              {/* Fixed aspect box — the image is absolutely positioned so it cannot set the height */}
-              <div className="relative aspect-[4/5] bg-gray-100">
+              <div className="relative aspect-[4/5] bg-[#141e1b]">
                 <SiteImage
                   src={person.image}
                   alt={person.name}
@@ -54,9 +53,13 @@ export default function OurTeam() {
                 />
               </div>
               <div className="p-5">
-                <h3 className="text-base font-bold text-gray-900 tracking-tight">{person.name}</h3>
-                <p className="text-xs text-gray-400 uppercase tracking-wide mt-0.5">{person.role}</p>
-                <p className="mt-3 text-sm text-gray-600 leading-relaxed">{person.bio}</p>
+                <h3 className="font-display text-xl font-medium text-[#111411] tracking-tight">
+                  {person.name}
+                </h3>
+                <p className="text-[11px] text-[#111411]/55 uppercase tracking-wide mt-0.5">
+                  {person.role}
+                </p>
+                <p className="mt-3 text-sm text-[#111411]/75 leading-relaxed">{person.bio}</p>
               </div>
             </article>
           ))}

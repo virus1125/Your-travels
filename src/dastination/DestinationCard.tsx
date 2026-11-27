@@ -5,17 +5,11 @@ import { formatPrice } from '@/src/data/packages'
 import SiteImage from '@/src/components/SiteImage'
 
 /**
- * The "from" price is passed in rather than looked up here.
- *
- * This card is rendered from DestinationExplorer, which is a Client Component —
- * so the card cannot be async and cannot query. Its server parents resolve the
- * price and hand it down. `fromPrice()` in src/lib/queries/packages.ts is what
- * they call.
+ * Cream card echoing the Mostar sight-card aesthetic with Ogg Medium titles.
  */
 export default function DestinationCard({ dest, from }: { dest: Destination; from: number }) {
-
   return (
-    <article className="group bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
+    <article className="group h-full bg-[#fdf1e1] text-[#111411] border border-[#fdf1e1]/45 rounded-3xl overflow-hidden shadow-[0_18px_52px_rgba(2,47,64,0.18)] hover:-translate-y-1 transition-all duration-300 flex flex-col">
       <Link href={`/destination/${dest.slug}`} className="block">
         <div className="relative h-52 overflow-hidden">
           <SiteImage
@@ -25,30 +19,28 @@ export default function DestinationCard({ dest, from }: { dest: Destination; fro
             className="object-cover group-hover:scale-105 transition-transform duration-500"
           />
 
-          {/* Badges */}
           <div className="absolute top-4 left-4 flex flex-col gap-2 items-start">
             {dest.badge && (
-              <span className="bg-gray-900 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow">
+              <span className="bg-[#111411] text-[#fdf1e1] text-[11px] font-bold px-3 py-1 rounded-full shadow">
                 {dest.badge}
               </span>
             )}
             {dest.trending && (
-              <span className="bg-white/90 backdrop-blur-sm text-gray-900 text-[11px] font-semibold px-3 py-1 rounded-full shadow">
+              <span className="bg-[#fdf1e1]/95 backdrop-blur-sm text-[#111411] text-[11px] font-semibold px-3 py-1 rounded-full shadow">
                 Trending
               </span>
             )}
           </div>
 
           {from > 0 && (
-            <div className="absolute top-4 right-4 bg-white text-gray-900 text-xs font-bold px-3 py-1 rounded-full shadow">
-              <span className="font-normal text-gray-500">from </span>
+            <div className="absolute top-4 right-4 bg-[#fdf1e1] text-[#111411] text-xs font-bold px-3 py-1 rounded-full shadow">
+              <span className="font-normal text-[#111411]/60">from </span>
               {formatPrice(from)}
             </div>
           )}
 
-          {/* Region pill */}
           <div className="absolute bottom-4 left-4">
-            <span className="bg-black/50 backdrop-blur-sm text-white text-[11px] px-3 py-1 rounded-full">
+            <span className="bg-[#0b1110]/70 backdrop-blur-sm text-[#fdf1e1] text-[11px] px-3 py-1 rounded-full">
               {dest.region}
             </span>
           </div>
@@ -56,19 +48,22 @@ export default function DestinationCard({ dest, from }: { dest: Destination; fro
 
         <div className="px-6 pt-6">
           <div className="flex items-start justify-between gap-3 mb-1">
-            <h3 className="text-lg font-bold text-gray-900 leading-snug">{dest.name}</h3>
-            <span className="flex items-center gap-1 text-xs text-gray-500 flex-shrink-0 mt-1">
-              <Star className="w-3.5 h-3.5 fill-gray-900 text-gray-900" />
-              <span className="font-semibold text-gray-900">{dest.rating}</span>
-              <span className="text-gray-400">({dest.reviews})</span>
+            <h3 className="font-display text-2xl font-medium text-[#111411] leading-[1.05]">
+              {dest.name}
+            </h3>
+            <span className="flex items-center gap-1 text-xs text-[#111411]/65 flex-shrink-0 mt-1">
+              <Star className="w-3.5 h-3.5 fill-[#111411] text-[#111411]" />
+              <span className="font-semibold text-[#111411]">{dest.rating}</span>
+              <span className="text-[#111411]/55">({dest.reviews})</span>
             </span>
           </div>
 
-          <p className="text-xs uppercase tracking-widest text-gray-400 mb-3">{dest.tagline}</p>
-          <p className="text-sm text-gray-600 leading-relaxed">{dest.blurb}</p>
+          <p className="text-[11px] uppercase tracking-widest text-[#111411]/55 mb-3">
+            {dest.tagline}
+          </p>
+          <p className="text-sm text-[#111411]/75 leading-relaxed line-clamp-3">{dest.blurb}</p>
 
-          {/* Meta row */}
-          <div className="flex flex-wrap gap-x-4 gap-y-2 mt-4 text-xs text-gray-500">
+          <div className="flex flex-wrap gap-x-4 gap-y-2 mt-4 text-xs text-[#111411]/65 font-medium">
             <span className="inline-flex items-center gap-1.5">
               <Package className="w-3.5 h-3.5" /> {dest.tripCount} packages
             </span>
@@ -80,12 +75,11 @@ export default function DestinationCard({ dest, from }: { dest: Destination; fro
             </span>
           </div>
 
-          {/* Experience tags */}
           <div className="flex flex-wrap gap-2 mt-4">
             {dest.experiences.map((exp) => (
               <span
                 key={exp}
-                className="border border-gray-200 text-gray-600 text-[11px] px-2.5 py-1 rounded-full"
+                className="border border-[#111411]/15 text-[#111411]/75 text-[11px] font-medium px-2.5 py-1 rounded-full"
               >
                 {exp}
               </span>
@@ -94,17 +88,16 @@ export default function DestinationCard({ dest, from }: { dest: Destination; fro
         </div>
       </Link>
 
-      {/* Buttons — outside the Link so no nested anchors */}
       <div className="px-6 pb-6 pt-5 mt-auto flex gap-3">
         <Link
           href={`/destination/${dest.slug}`}
-          className="flex-1 text-center border border-gray-900 text-gray-900 text-sm font-semibold py-2.5 rounded-full hover:bg-gray-900 hover:text-white transition-colors"
+          className="flex-1 text-center border border-[#111411] text-[#111411] text-sm font-semibold py-2.5 rounded-full hover:bg-[#111411] hover:text-[#fdf1e1] transition-colors"
         >
           View Details
         </Link>
         <Link
           href={`/packages?destination=${dest.slug}`}
-          className="flex-1 text-center bg-gray-900 text-white text-sm font-semibold py-2.5 rounded-full hover:bg-gray-700 transition-colors"
+          className="flex-1 text-center bg-[#111411] text-[#fdf1e1] text-sm font-semibold py-2.5 rounded-full hover:bg-[#232a28] transition-colors"
         >
           {dest.tripCount} Packages
         </Link>

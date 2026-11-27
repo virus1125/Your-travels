@@ -8,7 +8,7 @@ import { z } from 'zod'
  * gate.
  */
 
-/** Mirrors LeadSource in src/admin/data/adminData.ts. */
+/** Where an enquiry can originate. */
 export const leadSources = [
   'Website form',
   'Pop-up form',

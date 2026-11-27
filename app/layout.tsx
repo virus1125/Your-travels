@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import { Geist } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import './globals.css'
 import PopUpEnquiryForm from '@/src/components/PopUpEnquiryForm'
 import { listDestinations } from '@/src/lib/queries/destinations'
 
-const geist = Geist({
-  variable: '--font-geist-sans',
+const inter = Inter({
+  variable: '--font-inter',
   subsets: ['latin'],
 })
 
@@ -16,12 +16,15 @@ export const metadata: Metadata = {
 }
 
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
-  // Only the names — the pop-up's destination select is all it needs them for.
   const destinationNames = (await listDestinations()).map((d) => d.name)
 
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-white text-gray-900">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col bg-[#0b1110] text-[#fdf1e1]">
         {children}
         {/* Timed enquiry pop-up — appears 10s after arrival, once per page load */}
         <PopUpEnquiryForm destinations={destinationNames} />

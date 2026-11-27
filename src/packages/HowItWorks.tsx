@@ -23,30 +23,33 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-24 bg-[#0b1110]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <p className="text-xs uppercase tracking-widest text-gray-400 mb-2">The Process</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">How Booking Works</h2>
-          <div className="mt-4 w-12 h-0.5 bg-gray-900 mx-auto" />
+          <p className="text-xs uppercase tracking-[0.2em] text-[#79b7dd] mb-3">The Process</p>
+          <h2 className="font-display text-4xl sm:text-5xl font-medium text-[#fdf1e1] tracking-tight">
+            How Booking Works
+          </h2>
+          <div className="mt-5 w-12 h-px bg-[#fdf1e1]/30 mx-auto" />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((item, i) => (
             <div key={item.step} className="relative">
-              {/* Connector line on desktop */}
               {i < steps.length - 1 && (
                 <div
-                  className="hidden lg:block absolute top-6 left-[calc(50%+2rem)] right-[-1.5rem] h-px bg-gray-200"
+                  className="hidden lg:block absolute top-11 left-[calc(50%+2.5rem)] right-[-1.5rem] h-px bg-[#fdf1e1]/20"
                   aria-hidden="true"
                 />
               )}
-              <div className="relative bg-white border border-gray-100 rounded-2xl p-6 shadow-sm h-full">
-                <div className="w-12 h-12 rounded-full bg-gray-900 text-white text-sm font-bold flex items-center justify-center mb-5">
+              <div className="relative bg-[#111917] border border-[#fdf1e1]/15 rounded-3xl p-6 h-full">
+                <div className="w-12 h-12 rounded-full bg-[#fdf1e1] text-[#111411] font-display text-lg font-medium flex items-center justify-center mb-5">
                   {item.step}
                 </div>
-                <h3 className="text-base font-bold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{item.body}</p>
+                <h3 className="font-display text-xl font-medium text-[#fdf1e1] mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-[#fdf1e1]/70 leading-relaxed">{item.body}</p>
               </div>
             </div>
           ))}

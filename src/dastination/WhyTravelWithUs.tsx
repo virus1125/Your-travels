@@ -25,27 +25,31 @@ const reasons = [
 
 export default function WhyTravelWithUs() {
   return (
-    <section className="py-20 bg-gray-50">
+    <section className="py-24 bg-[#111917] border-y border-[#fdf1e1]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <p className="text-xs uppercase tracking-widest text-gray-400 mb-2">Why Your Travels</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
+          <p className="text-xs uppercase tracking-[0.2em] text-[#79b7dd] mb-3">
+            Why Your Travels
+          </p>
+          <h2 className="font-display text-4xl sm:text-5xl font-medium text-[#fdf1e1] tracking-tight">
             What You Get on Every Trip
           </h2>
-          <div className="mt-4 w-12 h-0.5 bg-gray-900 mx-auto" />
+          <div className="mt-5 w-12 h-px bg-[#fdf1e1]/30 mx-auto" />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {reasons.map((reason) => (
             <div
               key={reason.title}
-              className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow"
+              className="bg-[#fdf1e1] text-[#111411] border border-[#fdf1e1]/45 rounded-3xl p-6 shadow-[0_18px_52px_rgba(2,47,64,0.16)]"
             >
-              <div className="w-11 h-11 rounded-full bg-gray-900 flex items-center justify-center mb-5">
-                <reason.icon className="w-5 h-5 text-white" />
+              <div className="w-11 h-11 rounded-full bg-[#111411] flex items-center justify-center mb-5">
+                <reason.icon className="w-5 h-5 text-[#fdf1e1]" />
               </div>
-              <h3 className="text-base font-bold text-gray-900 mb-2">{reason.title}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{reason.body}</p>
+              <h3 className="font-display text-xl font-medium text-[#111411] mb-2">
+                {reason.title}
+              </h3>
+              <p className="text-sm text-[#111411]/75 leading-relaxed">{reason.body}</p>
             </div>
           ))}
         </div>

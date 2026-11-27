@@ -136,18 +136,20 @@ export default function PackagesExplorer({
   }
 
   return (
-    <section id="browse" className="py-20 bg-white scroll-mt-16">
+    <section id="browse" className="py-14 sm:py-24 bg-[#0b1110] scroll-mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section heading */}
-        <div className="text-center mb-12">
-          <p className="text-xs uppercase tracking-widest text-gray-400 mb-2">Browse by Theme</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Pick Your Kind of Trip</h2>
-          <div className="mt-4 w-12 h-0.5 bg-gray-900 mx-auto" />
+        <div className="text-center mb-10 sm:mb-12">
+          <p className="text-xs uppercase tracking-[0.2em] text-[#79b7dd] mb-3">Browse by Theme</p>
+          <h2 className="font-display text-3xl sm:text-5xl font-medium text-[#fdf1e1] tracking-tight">
+            Pick Your Kind of Trip
+          </h2>
+          <div className="mt-4 sm:mt-5 w-12 h-px bg-[#fdf1e1]/30 mx-auto" />
         </div>
 
-        {/* ── Category chips ── */}
-        <div className="flex flex-wrap justify-center gap-3 mb-4">
+        {/* ── Category chips (horizontal swipe row on mobile portrait) ── */}
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center gap-2.5 sm:gap-3 -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 mb-3">
           {packageCategories.map((cat) => {
             const Icon = icons[cat.icon as keyof typeof icons] ?? Sparkles
             const isActive = category === cat.id
@@ -156,15 +158,15 @@ export default function PackagesExplorer({
                 key={cat.id}
                 onClick={() => setCategory(cat.id)}
                 aria-pressed={isActive}
-                className={`inline-flex items-center gap-2 text-sm font-medium px-4 py-2.5 rounded-full border transition-colors ${
+                className={`shrink-0 inline-flex items-center gap-2 text-sm font-medium px-4 py-2.5 rounded-full border transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-gray-900 text-white border-gray-900'
-                    : 'bg-white text-gray-700 border-gray-200 hover:border-gray-900'
+                    ? 'bg-[#fdf1e1] text-[#111411] border-[#fdf1e1]'
+                    : 'bg-[#111917] text-[#fdf1e1]/85 border-[#fdf1e1]/15 hover:border-[#fdf1e1]/50'
                 }`}
               >
                 <Icon className="w-4 h-4" />
                 {cat.label}
-                <span className={isActive ? 'text-gray-400' : 'text-gray-400'}>
+                <span className={isActive ? 'text-[#111411]/60' : 'text-[#fdf1e1]/45'}>
                   {countFor(cat.id)}
                 </span>
               </button>
@@ -174,7 +176,7 @@ export default function PackagesExplorer({
 
         {/* Active category blurb */}
         {activeCategory && (
-          <p className="text-center text-sm text-gray-500 mb-10 max-w-xl mx-auto">
+          <p className="text-center text-sm text-[#fdf1e1]/65 mb-8 sm:mb-10 max-w-xl mx-auto">
             {activeCategory.description}
           </p>
         )}
@@ -182,18 +184,18 @@ export default function PackagesExplorer({
         {/* ── Search + sort ── */}
         <div className="flex flex-col sm:flex-row gap-3 mb-5">
           <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#fdf1e1]/45" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search packages, destinations or activities…"
-              className="w-full border border-gray-200 rounded-full pl-11 pr-10 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+              className="w-full bg-[#111917] border border-[#fdf1e1]/15 rounded-full pl-11 pr-10 py-3 text-base sm:text-sm text-[#fdf1e1] placeholder:text-[#fdf1e1]/40 focus:outline-none focus:border-[#fdf1e1]/60 transition-colors"
             />
             {query && (
               <button
                 onClick={() => setQuery('')}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-900"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#fdf1e1]/50 hover:text-[#fdf1e1]"
                 aria-label="Clear search"
               >
                 <X className="w-4 h-4" />
@@ -203,12 +205,12 @@ export default function PackagesExplorer({
 
           <button
             onClick={() => setFiltersOpen(!filtersOpen)}
-            className="sm:hidden inline-flex items-center justify-center gap-2 border border-gray-200 rounded-full px-5 py-3 text-sm font-medium text-gray-700 hover:border-gray-900 transition-colors"
+            className="sm:hidden inline-flex items-center justify-center gap-2 bg-[#111917] border border-[#fdf1e1]/15 rounded-full px-5 py-3 text-sm font-medium text-[#fdf1e1] hover:border-[#fdf1e1]/50 transition-colors"
           >
             <SlidersHorizontal className="w-4 h-4" />
             Filters
             {activeCount > 0 && (
-              <span className="bg-gray-900 text-white text-[11px] w-5 h-5 rounded-full flex items-center justify-center">
+              <span className="bg-[#fdf1e1] text-[#111411] text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
                 {activeCount}
               </span>
             )}
@@ -217,11 +219,13 @@ export default function PackagesExplorer({
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as SortId)}
-            className="border border-gray-200 rounded-full px-5 py-3 text-sm text-gray-700 bg-white focus:outline-none focus:border-gray-900 transition-colors"
+            className="border border-[#fdf1e1]/15 rounded-full px-5 py-3 text-sm text-[#fdf1e1] bg-[#111917] focus:outline-none focus:border-[#fdf1e1]/60 transition-colors"
             aria-label="Sort packages"
           >
             {sortOptions.map((opt) => (
-              <option key={opt.id} value={opt.id}>{opt.label}</option>
+              <option key={opt.id} value={opt.id}>
+                {opt.label}
+              </option>
             ))}
           </select>
         </div>
@@ -229,57 +233,63 @@ export default function PackagesExplorer({
         {/* ── Destination / duration / budget ── */}
         <div className={`${filtersOpen ? 'grid' : 'hidden'} sm:grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6`}>
           <label className="block">
-            <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">
+            <span className="block text-xs uppercase tracking-widest text-[#fdf1e1]/50 mb-2">
               Destination
             </span>
             <select
               value={destination}
               onChange={(e) => setDestination(e.target.value)}
-              className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 bg-white focus:outline-none focus:border-gray-900 transition-colors"
+              className="w-full border border-[#fdf1e1]/15 rounded-2xl px-4 py-2.5 text-sm text-[#fdf1e1] bg-[#111917] focus:outline-none focus:border-[#fdf1e1]/60 transition-colors"
             >
               <option value="all">All Destinations</option>
               {destinations.map((d) => (
-                <option key={d.slug} value={d.slug}>{d.name}</option>
+                <option key={d.slug} value={d.slug}>
+                  {d.name}
+                </option>
               ))}
             </select>
           </label>
 
           <label className="block">
-            <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">
+            <span className="block text-xs uppercase tracking-widest text-[#fdf1e1]/50 mb-2">
               Trip Length
             </span>
             <select
               value={duration}
               onChange={(e) => setDuration(e.target.value as DurationId)}
-              className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 bg-white focus:outline-none focus:border-gray-900 transition-colors"
+              className="w-full border border-[#fdf1e1]/15 rounded-2xl px-4 py-2.5 text-sm text-[#fdf1e1] bg-[#111917] focus:outline-none focus:border-[#fdf1e1]/60 transition-colors"
             >
               {durationOptions.map((d) => (
-                <option key={d.id} value={d.id}>{d.label}</option>
+                <option key={d.id} value={d.id}>
+                  {d.label}
+                </option>
               ))}
             </select>
           </label>
 
           <label className="block">
-            <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">
+            <span className="block text-xs uppercase tracking-widest text-[#fdf1e1]/50 mb-2">
               Budget per Person
             </span>
             <select
               value={budget}
               onChange={(e) => setBudget(e.target.value as BudgetId)}
-              className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 bg-white focus:outline-none focus:border-gray-900 transition-colors"
+              className="w-full border border-[#fdf1e1]/15 rounded-2xl px-4 py-2.5 text-sm text-[#fdf1e1] bg-[#111917] focus:outline-none focus:border-[#fdf1e1]/60 transition-colors"
             >
               {budgetOptions.map((b) => (
-                <option key={b.id} value={b.id}>{b.label}</option>
+                <option key={b.id} value={b.id}>
+                  {b.label}
+                </option>
               ))}
             </select>
           </label>
         </div>
 
         {/* ── Result count + reset ── */}
-        <div className="flex items-center justify-between border-t border-gray-100 pt-5 mb-8">
-          <p className="text-sm text-gray-500">
+        <div className="flex items-center justify-between border-t border-[#fdf1e1]/10 pt-5 mb-8">
+          <p className="text-sm text-[#fdf1e1]/65">
             Showing{' '}
-            <span className="font-semibold text-gray-900">
+            <span className="font-semibold text-[#fdf1e1]">
               {filtered.length === 0 ? 0 : (page - 1) * PER_PAGE + 1}–{(page - 1) * PER_PAGE + visible.length}
             </span>{' '}
             of {filtered.length} packages
@@ -287,7 +297,7 @@ export default function PackagesExplorer({
           {activeCount > 0 && (
             <button
               onClick={reset}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#fdf1e1]/75 hover:text-[#fdf1e1] transition-colors cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
               Clear all filters
@@ -307,25 +317,25 @@ export default function PackagesExplorer({
             <Pagination page={page} totalPages={totalPages} onChange={setPage} className="mt-10" />
           </>
         ) : (
-          <div className="text-center py-20 border border-dashed border-gray-200 rounded-2xl">
+          <div className="text-center py-20 border border-dashed border-[#fdf1e1]/20 rounded-3xl">
             <p className="text-4xl mb-4">🎒</p>
-            <h3 className="text-lg font-bold text-gray-900 mb-2">
+            <h3 className="font-display text-2xl font-medium text-[#fdf1e1] mb-2">
               No packages match those filters
             </h3>
-            <p className="text-sm text-gray-500 max-w-sm mx-auto mb-6">
+            <p className="text-sm text-[#fdf1e1]/65 max-w-sm mx-auto mb-6">
               Loosen the budget or trip length — or send us your dates and we will build a custom
               itinerary at your price point.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
               <button
                 onClick={reset}
-                className="bg-gray-900 text-white text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-gray-700 transition-colors"
+                className="bg-[#fdf1e1] text-[#111411] text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-white transition-colors cursor-pointer"
               >
                 Reset filters
               </button>
               <a
                 href="#contact"
-                className="border border-gray-900 text-gray-900 text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-gray-900 hover:text-white transition-colors"
+                className="border border-[#fdf1e1]/40 text-[#fdf1e1] text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-[#fdf1e1]/10 transition-colors"
               >
                 Request a custom trip
               </a>

@@ -9,17 +9,16 @@ import EnquiryForm from '@/src/homepage/EnquiryForm'
 import Footer from '@/src/components/Footer'
 import { listDestinations } from '@/src/lib/queries/destinations'
 
-/** Rebuilt hourly, and immediately when an admin action revalidates it. */
+/** Rebuilt hourly. */
 export const revalidate = 3600
 
 export default async function Page() {
-  // The gallery is a Client Component, so its photos are resolved here.
   const destinations = await listDestinations()
 
   return (
     <>
       <Header />
-      <main className="pt-16">
+      <main className="site-shell">
         <Hero />
         <Packages />
         <Destinations />

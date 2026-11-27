@@ -1,79 +1,46 @@
 import 'server-only'
 
 import { cache } from 'react'
-import { createClient, createStaticClient } from '@/src/lib/supabase/server'
-import { rowToPackage } from './map'
-import type { PackageCategory, TravelPackage } from '@/src/data/packages'
+import {
+  travelPackages,
+  packagesForDestination as staticPackagesForDestination,
+  fromPrice as staticFromPrice,
+  packageDestinations as staticPackageDestinations,
+  popularPackages as staticPopularPackages,
+  homepagePackages as staticHomepagePackages,
+  countByCategory as staticCountByCategory,
+  type PackageCategory,
+  type TravelPackage,
+} from '@/src/data/packages'
 
 /**
- * Public reads use the session-less client on purpose.
- *
- * Touching cookies() opts a route out of static rendering, and the marketing
- * pages are the whole reason this site is fast — the root layout alone would
- * have turned every page dynamic. Anonymous also means RLS returns published
- * rows only, which is exactly what the public should see.
- *
- * Pass `includeDrafts` from admin screens: that uses the cookie-bound client,
- * so the signed-in admin's session lets RLS return drafts too.
+ * Static data queries backed by src/data/packages.ts.
+ * Wrapped in React's cache() so repeated calls across a render pass share work.
  */
-async function db(includeDrafts: boolean) {
-  return includeDrafts ? await createClient() : createStaticClient()
-}
+const publishedPackages = () =>
+  travelPackages.filter((p) => p.status !== 'draft')
 
-
-/**
- * Database replacements for the helpers that read the static array in
- * src/data/packages.ts. Same names and return shapes — now async.
- *
- * RLS decides visibility: an anonymous request sees published packages only, a
- * signed-in admin sees drafts too. Everything is wrapped in React's cache(), so
- * a detail page whose Hero, QuickFacts and DestinationPackages all ask for the
- * same destination's trips still makes one query.
- */
-
-export const listPackages = cache(async (includeDrafts = false): Promise<TravelPackage[]> => {
-  const supabase = await db(includeDrafts)
-  const { data, error } = await supabase.from('packages').select('*').order('id')
-
-  if (error) {
-    console.error('[queries] listPackages:', error.message)
-    return []
+export const listPackages = cache(
+  async (includeDrafts = false): Promise<TravelPackage[]> => {
+    return includeDrafts ? travelPackages : publishedPackages()
   }
-  return (data ?? []).map(rowToPackage)
-})
+)
 
-export const getPackageBySlug = cache(async (slug: string, includeDrafts = false): Promise<TravelPackage | undefined> => {
-  const supabase = await db(includeDrafts)
-  const { data, error } = await supabase
-    .from('packages')
-    .select('*')
-    .eq('slug', slug)
-    .maybeSingle()
-
-  if (error) {
-    console.error('[queries] getPackageBySlug:', error.message)
-    return undefined
+export const getPackageBySlug = cache(
+  async (slug: string, includeDrafts = false): Promise<TravelPackage | undefined> => {
+    const list = includeDrafts ? travelPackages : publishedPackages()
+    return list.find((p) => p.slug === slug)
   }
-  return data ? rowToPackage(data) : undefined
-})
+)
 
 /** Slugs only — generateStaticParams does not need whole records. */
 export const packageSlugs = cache(async (): Promise<string[]> => {
-  // Session-less on purpose — this runs at build time, where cookies() throws.
-  const supabase = createStaticClient()
-  const { data, error } = await supabase.from('packages').select('slug').eq('status', 'published')
-
-  if (error) {
-    console.error('[queries] packageSlugs:', error.message)
-    return []
-  }
-  return (data ?? []).map((row) => row.slug as string)
+  return publishedPackages().map((p) => p.slug)
 })
 
 /** Every package running to a destination, cheapest first. */
 export const packagesForDestination = cache(async (destinationSlug: string): Promise<TravelPackage[]> => {
-  const all = await listPackages()
-  return all.filter((p) => p.destinationSlug === destinationSlug).sort((a, b) => a.price - b.price)
+  return staticPackagesForDestination(destinationSlug)
 })
 
 /**
@@ -81,59 +48,27 @@ export const packagesForDestination = cache(async (destinationSlug: string): Pro
  * simply its cheapest package. Returns 0 when nothing runs there yet.
  */
 export const fromPrice = cache(async (destinationSlug: string): Promise<number> => {
-  const trips = await packagesForDestination(destinationSlug)
-  return trips.length ? Math.min(...trips.map((p) => p.price)) : 0
+  return staticFromPrice(destinationSlug)
 })
 
 /** Unique destinations present in the package list — powers the destination filter. */
 export const packageDestinations = cache(async (): Promise<{ slug: string; name: string }[]> => {
-  const all = await listPackages()
-  return Array.from(
-    new Map(all.map((p) => [p.destinationSlug, { slug: p.destinationSlug, name: p.destinationName }])).values()
-  ).sort((a, b) => a.name.localeCompare(b.name))
+  return staticPackageDestinations
 })
 
 /** Most-reviewed first — the fallback ordering for the homepage strip. */
 export const popularPackages = cache(async (limit = 6): Promise<TravelPackage[]> => {
-  const all = await listPackages()
-  return [...all].sort((a, b) => b.reviews - a.reviews).slice(0, limit)
+  return staticPopularPackages(limit)
 })
 
-/**
- * The homepage strip: exactly what is starred in /admin/packages, in that order.
- *
- * Once any pick is set, the strip is precisely those picks — no topping up. A
- * starred trip that is drafted or deleted drops out and the strip simply gets
- * shorter, rather than silently promoting a package nobody chose.
- *
- * The popular fallback applies only when nothing has ever been starred, so a
- * fresh install still has something on the homepage.
- */
+/** Hand-picked homepage packages with popular fallback. */
 export const homepagePackages = cache(async (limit = 6): Promise<TravelPackage[]> => {
-  const supabase = createStaticClient()
-  const all = await listPackages()
-
-  const { data } = await supabase
-    .from('featured_picks')
-    .select('slug, position')
-    .eq('kind', 'package')
-    .order('position')
-
-  const picks = data ?? []
-  if (picks.length === 0) return popularPackages(limit)
-
-  // `all` is published-only for the public, so a drafted pick resolves to
-  // nothing and is dropped here.
-  return picks
-    .map((row) => all.find((p) => p.slug === row.slug))
-    .filter((p): p is TravelPackage => Boolean(p))
-    .slice(0, limit)
+  return staticHomepagePackages(limit)
 })
 
 /** How many packages sit in each category — shown on the filter chips. */
 export const countByCategory = cache(async (category: PackageCategory | 'all'): Promise<number> => {
-  const all = await listPackages()
-  return category === 'all' ? all.length : all.filter((p) => p.categories.includes(category)).length
+  return staticCountByCategory(category)
 })
 
 /**

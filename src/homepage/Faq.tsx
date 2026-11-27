@@ -61,42 +61,38 @@ export default function Faq() {
   }
 
   return (
-    <section id="faq" className="py-20 bg-gray-50">
+    <section id="faq" className="py-14 sm:py-24 bg-[#0b1110]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Section heading */}
-        <div className="text-center mb-14">
-          <p className="text-xs uppercase tracking-widest text-gray-400 mb-2">
+        <div className="text-center mb-10 sm:mb-14">
+          <p className="text-xs uppercase tracking-[0.2em] text-[#79b7dd] mb-2.5 sm:mb-3">
             Got Questions?
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
+          <h2 className="font-display text-3xl sm:text-5xl font-medium text-[#fdf1e1] tracking-tight">
             Frequently Asked Questions
           </h2>
-          <div className="mt-4 w-12 h-0.5 bg-gray-900 mx-auto" />
+          <div className="mt-4 sm:mt-5 w-12 h-px bg-[#fdf1e1]/30 mx-auto" />
         </div>
 
-        {/* Accordion */}
         <div className="space-y-3">
           {faqs.map((faq) => {
             const isOpen = openId === faq.id
             return (
               <div
                 key={faq.id}
-                className="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm"
+                className="bg-[#111917] border border-[#fdf1e1]/12 rounded-3xl overflow-hidden transition-colors hover:border-[#fdf1e1]/25"
               >
                 <button
                   onClick={() => toggle(faq.id)}
-                  className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
+                  className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
                   aria-expanded={isOpen}
                 >
-                  <span className="text-sm sm:text-base font-semibold text-gray-900 leading-snug">
+                  <span className="text-sm sm:text-base font-semibold text-[#fdf1e1] leading-snug">
                     {faq.question}
                   </span>
 
-                  {/* +/– icon */}
-                  <span className="flex-shrink-0 w-7 h-7 rounded-full border border-gray-200 flex items-center justify-center">
+                  <span className="flex-shrink-0 w-8 h-8 rounded-full border border-[#fdf1e1]/20 flex items-center justify-center">
                     <svg
-                      className={`w-3.5 h-3.5 text-gray-600 transition-transform duration-300 ${
+                      className={`w-3.5 h-3.5 text-[#fdf1e1] transition-transform duration-300 ${
                         isOpen ? 'rotate-45' : 'rotate-0'
                       }`}
                       fill="none"
@@ -114,13 +110,12 @@ export default function Faq() {
                   </span>
                 </button>
 
-                {/* Answer panel */}
                 <div
                   className={`overflow-hidden transition-all duration-300 ease-in-out ${
                     isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
                   }`}
                 >
-                  <p className="px-6 pb-6 text-sm text-gray-500 leading-relaxed">
+                  <p className="px-6 pb-6 text-sm text-[#fdf1e1]/70 leading-relaxed">
                     {faq.answer}
                   </p>
                 </div>
@@ -129,12 +124,11 @@ export default function Faq() {
           })}
         </div>
 
-        {/* Bottom CTA */}
-        <p className="text-center text-sm text-gray-400 mt-10">
+        <p className="text-center text-sm text-[#fdf1e1]/55 mt-10">
           Still have questions?{' '}
           <a
             href="#contact"
-            className="font-semibold text-gray-900 underline underline-offset-4 hover:text-gray-600 transition-colors"
+            className="font-semibold text-[#fdf1e1] underline underline-offset-4 hover:text-[#79b7dd] transition-colors"
           >
             Get in touch with us
           </a>

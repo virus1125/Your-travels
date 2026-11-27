@@ -1,17 +1,18 @@
 import type { GalleryImage } from '@/src/data/destinations'
 import Gallery from '@/src/components/Gallery'
 
-/** Section wrapper around the shared bento photo grid. */
 export default function GallerySection({ images }: { images: GalleryImage[] }) {
   if (images.length === 0) return null
 
   return (
-    <section className="py-16 bg-gray-50">
+    <section className="py-20 bg-[#111917] border-t border-[#fdf1e1]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="text-xs uppercase tracking-widest text-gray-400 mb-2">Visual Journey</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Scenery &amp; Moments</h2>
-          <div className="mt-4 w-12 h-0.5 bg-gray-900 mx-auto" />
+          <p className="text-xs uppercase tracking-[0.2em] text-[#79b7dd] mb-3">Visual Journey</p>
+          <h2 className="font-display text-4xl sm:text-5xl font-medium text-[#fdf1e1]">
+            Scenery &amp; Moments
+          </h2>
+          <div className="mt-5 w-12 h-px bg-[#fdf1e1]/30 mx-auto" />
         </div>
 
         <Gallery images={images} />

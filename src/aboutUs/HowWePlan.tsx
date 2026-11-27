@@ -19,23 +19,25 @@ const steps = [
 
 export default function HowWePlan() {
   return (
-    <section className="py-16 sm:py-24 bg-white">
+    <section className="py-20 sm:py-24 bg-[#0b1110]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs uppercase tracking-widest text-gray-400 mb-3">How We Plan</p>
-          <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 leading-tight tracking-tight">
+          <p className="text-xs uppercase tracking-[0.2em] text-[#79b7dd] mb-3">How We Plan</p>
+          <h2 className="font-display text-3xl sm:text-5xl font-medium text-[#fdf1e1] leading-[1.02] tracking-tight">
             Every itinerary on this site went through the same four steps.
           </h2>
         </div>
 
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {steps.map((step, i) => (
-            <div key={step.title} className="border-t border-gray-200 pt-5">
-              <p className="text-3xl font-bold text-gray-200 tabular-nums leading-none">
+            <div key={step.title} className="border-t border-[#fdf1e1]/20 pt-5">
+              <p className="font-display text-4xl font-medium text-[#fdf1e1]/25 tabular-nums leading-none">
                 {String(i + 1).padStart(2, '0')}
               </p>
-              <h3 className="mt-4 text-base font-bold text-gray-900 tracking-tight">{step.title}</h3>
-              <p className="mt-2 text-sm text-gray-600 leading-relaxed">{step.text}</p>
+              <h3 className="mt-4 font-display text-xl font-medium text-[#fdf1e1] tracking-tight">
+                {step.title}
+              </h3>
+              <p className="mt-2 text-sm text-[#fdf1e1]/70 leading-relaxed">{step.text}</p>
             </div>
           ))}
         </div>

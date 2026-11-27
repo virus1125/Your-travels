@@ -22,7 +22,7 @@ export function enquirySubject(enquiry: EnquiryInput): string {
     : `New enquiry — ${enquiry.name}`
 }
 
-export function enquiryText(enquiry: EnquiryInput, adminUrl: string): string {
+export function enquiryText(enquiry: EnquiryInput, siteUrl: string): string {
   return [
     `New enquiry via ${enquiry.source}`,
     '',
@@ -37,13 +37,13 @@ export function enquiryText(enquiry: EnquiryInput, adminUrl: string): string {
     'Message:',
     enquiry.message || '(none)',
     '',
-    `Open in admin: ${adminUrl}`,
+    `Website: ${siteUrl}`,
   ]
     .filter((line) => line !== null)
     .join('\n')
 }
 
-export function enquiryHtml(enquiry: EnquiryInput, adminUrl: string): string {
+export function enquiryHtml(enquiry: EnquiryInput, siteUrl: string): string {
   const row = (label: string, value: string) => `
     <tr>
       <td style="padding:6px 16px 6px 0;color:#6b7280;font-size:13px;white-space:nowrap;vertical-align:top">${label}</td>
@@ -74,8 +74,8 @@ export function enquiryHtml(enquiry: EnquiryInput, adminUrl: string): string {
       : ''
   }
 
-  <a href="${adminUrl}" style="display:inline-block;background:#111827;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:10px 18px;border-radius:8px">
-    Open in admin
+  <a href="${siteUrl}" style="display:inline-block;background:#111827;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:10px 18px;border-radius:8px">
+    Visit website
   </a>
 
   <p style="margin:24px 0 0;color:#9ca3af;font-size:12px">

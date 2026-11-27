@@ -25,22 +25,21 @@ const chapters = [
 
 export default function OurStory() {
   return (
-    <section className="py-16 sm:py-24 bg-white">
+    <section className="py-20 sm:py-24 bg-[#0b1110]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-
           <div className="lg:sticky lg:top-24">
-            <p className="text-xs uppercase tracking-widest text-gray-400 mb-3">Our Story</p>
-            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 leading-tight tracking-tight">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#79b7dd] mb-3">Our Story</p>
+            <h2 className="font-display text-3xl sm:text-5xl font-medium text-[#fdf1e1] leading-[1.02] tracking-tight">
               It began because nobody would build the trip the way it needed building.
             </h2>
-            <p className="mt-5 text-sm text-gray-600 leading-relaxed">
+            <p className="mt-5 text-sm text-[#fdf1e1]/70 leading-relaxed">
               Most Ladakh itineraries on sale in 2016 climbed 3,000 metres in a day because it made
-              the brochure look efficient. We thought that was a bad reason to make people ill, so we
-              built one that did not — and then kept going.
+              the brochure look efficient. We thought that was a bad reason to make people ill, so
+              we built one that did not — and then kept going.
             </p>
 
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden mt-8">
+            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden mt-8 border border-[#fdf1e1]/15">
               <SiteImage
                 src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80"
                 alt="A mountain road climbing towards a Himalayan pass"
@@ -53,15 +52,21 @@ export default function OurStory() {
           <ol className="relative space-y-10">
             {chapters.map((chapter, i) => (
               <li key={chapter.year} className="relative pl-8">
-                {/* Connector, stopped short on the final entry */}
                 {i < chapters.length - 1 && (
-                  <span className="absolute left-[5px] top-5 bottom-[-40px] w-px bg-gray-100" aria-hidden="true" />
+                  <span
+                    className="absolute left-[5px] top-5 bottom-[-40px] w-px bg-[#fdf1e1]/15"
+                    aria-hidden="true"
+                  />
                 )}
-                <span className="absolute left-0 top-1.5 w-2.5 h-2.5 rounded-full bg-gray-900" />
+                <span className="absolute left-0 top-1.5 w-2.5 h-2.5 rounded-full bg-[#fdf1e1]" />
 
-                <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest">{chapter.year}</p>
-                <h3 className="mt-1 text-lg font-bold text-gray-900 tracking-tight">{chapter.title}</h3>
-                <p className="mt-2 text-sm text-gray-600 leading-relaxed">{chapter.text}</p>
+                <p className="text-xs font-semibold text-[#79b7dd] uppercase tracking-[0.18em]">
+                  {chapter.year}
+                </p>
+                <h3 className="mt-1 font-display text-2xl font-medium text-[#fdf1e1] tracking-tight">
+                  {chapter.title}
+                </h3>
+                <p className="mt-2 text-sm text-[#fdf1e1]/70 leading-relaxed">{chapter.text}</p>
               </li>
             ))}
           </ol>

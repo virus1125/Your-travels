@@ -10,13 +10,13 @@ const footerLinks = {
   ],
   Company: [
     { label: 'About Us', href: '/about' },
-    { label: 'Our Team', href: '#' },
-    { label: 'Careers', href: '#' },
-    { label: 'Blog', href: '#' },
+    { label: 'Our Team', href: '/about' },
+    { label: 'Destinations', href: '/destination' },
+    { label: 'Packages', href: '/packages' },
   ],
   Support: [
-    { label: 'Enquiry Form', href: '#contact' },
-    { label: 'FAQs', href: '#' },
+    { label: 'Enquiry Form', href: '/#contact' },
+    { label: 'FAQs', href: '/#faq' },
     { label: 'Terms & Conditions', href: '/terms-and-conditions' },
     { label: 'Privacy Policy', href: '/privacy-policy' },
   ],
@@ -48,16 +48,15 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white">
-      {/* Main footer */}
+    <footer className="bg-[#0b1110] text-[#fdf1e1] border-t border-[#fdf1e1]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand column */}
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center flex-shrink-0">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-full bg-[#fdf1e1] flex items-center justify-center flex-shrink-0">
                 <svg
-                  className="w-5 h-5 text-gray-900"
+                  className="w-5 h-5 text-[#111411]"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -72,29 +71,28 @@ export default function Footer() {
                 </svg>
               </div>
               <div className="leading-tight">
-                <span className="block text-sm font-bold tracking-wide uppercase">
+                <span className="block font-display text-2xl font-medium tracking-tight text-[#fdf1e1]">
                   Your Travels
                 </span>
-                <span className="block text-xs text-gray-400 tracking-widest uppercase">
+                <span className="block text-[10px] text-[#fdf1e1]/55 tracking-[0.22em] uppercase">
                   Tours &amp; Trips
                 </span>
               </div>
             </div>
-            <p className="text-sm text-gray-400 leading-relaxed max-w-xs mb-6">
-              Crafting unforgettable journeys across India&apos;s most
-              spectacular landscapes since 2014. Your adventure starts here.
+            <p className="text-sm text-[#fdf1e1]/65 leading-relaxed max-w-xs mb-6">
+              Crafting unforgettable journeys across India&apos;s most spectacular landscapes since
+              2014. Your adventure starts here.
             </p>
-            {/* Social icons */}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   aria-label={social.label}
-                  className="w-9 h-9 rounded-full border border-gray-700 flex items-center justify-center hover:border-gray-400 transition-colors group"
+                  className="w-9 h-9 rounded-full border border-[#fdf1e1]/20 flex items-center justify-center hover:border-[#fdf1e1] hover:bg-[#fdf1e1]/10 transition-colors group"
                 >
                   <svg
-                    className="w-4 h-4 text-gray-400 group-hover:text-white transition-colors fill-current"
+                    className="w-4 h-4 text-[#fdf1e1]/65 group-hover:text-[#fdf1e1] transition-colors fill-current"
                     viewBox="0 0 24 24"
                     aria-hidden="true"
                   >
@@ -108,7 +106,7 @@ export default function Footer() {
           {/* Link columns */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h3 className="text-sm font-semibold text-white uppercase tracking-wide mb-4">
+              <h3 className="text-xs font-semibold text-[#79b7dd] uppercase tracking-[0.16em] mb-4">
                 {category}
               </h3>
               <ul className="space-y-2.5">
@@ -117,14 +115,14 @@ export default function Footer() {
                     {link.href.startsWith('/') ? (
                       <Link
                         href={link.href}
-                        className="text-sm text-gray-400 hover:text-white transition-colors"
+                        className="text-sm text-[#fdf1e1]/65 hover:text-[#fdf1e1] transition-colors"
                       >
                         {link.label}
                       </Link>
                     ) : (
                       <a
                         href={link.href}
-                        className="text-sm text-gray-400 hover:text-white transition-colors"
+                        className="text-sm text-[#fdf1e1]/65 hover:text-[#fdf1e1] transition-colors"
                       >
                         {link.label}
                       </a>
@@ -137,11 +135,11 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
-          <p>© {new Date().getFullYear()} Your Travels. All rights reserved.</p>
-          <p>Made with ♥ for every traveller</p>
+      {/* Bottom copyright bar */}
+      <div className="border-t border-[#fdf1e1]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#fdf1e1]/45">
+          <p>© {new Date().getFullYear()} Your Travels Tours &amp; Trips. All rights reserved.</p>
+          <p>Handcrafted Indian Expeditions</p>
         </div>
       </div>
     </footer>
